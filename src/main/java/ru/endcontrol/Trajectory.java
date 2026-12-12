@@ -6,7 +6,7 @@ package ru.endcontrol;
  */
 final class Trajectory {
     /** Насколько выше точки старта (или приземления) поднимается игрок, в блоках. */
-    static final double APEX = 1.4;
+    static final double APEX = 1.55;
 
     private static final double GRAVITY = 0.08;
     private static final double VERTICAL_DRAG = 0.98;

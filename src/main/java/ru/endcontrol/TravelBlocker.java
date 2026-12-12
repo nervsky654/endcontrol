@@ -3,7 +3,6 @@ package ru.endcontrol;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -26,11 +25,11 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-/** Защита №2: никто не может попасть в Энд, а игрок отскакивает от портала. */
+/** Никто не может попасть в Энд, а игрок отскакивает от портала. */
 final class TravelBlocker {
     private static final int SEARCH_RADIUS = 8;
     /** На каком расстоянии от центра портала стараемся приземлить игрока. */
-    private static final double LANDING_DISTANCE = 3.5;
+    private static final double LANDING_DISTANCE = 4.5;
     /** Сколько тиков даём на то, чтобы клиент получил толчок (запас на пинг). */
     private static final int GRACE_TICKS = 10;
     private static final int MAX_FLIGHT_TICKS = 60;
@@ -73,7 +72,7 @@ final class TravelBlocker {
      * Под порталом в крепости лава, поэтому за полётом потом следит onPlayerTick.
      */
     private static void bounce(ServerLevel level, ServerPlayer player) {
-        player.displayClientMessage(Component.literal("Портал в Энд отключён"), true);
+        player.displayClientMessage(Messages.blocked(player), true);
 
         // Пока срабатывает портал, падающий игрок мог уже пролететь ниже него,
         // поэтому ищем с запасом по высоте.
